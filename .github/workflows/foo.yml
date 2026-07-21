@@ -1,11 +1,10 @@
-
 on:
   issue_comment:
     - created
 jobs:
   echo-foo:
     name: Echo foo
-    if: ${{ github.event.issue.pull_request }} && contains(github.event.comment.body, 'debug')
+    if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'debug')}}
     runs-on: ubuntu-latest
     steps:
       - name: Add comment to PR
