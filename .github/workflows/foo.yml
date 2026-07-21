@@ -1,6 +1,6 @@
 on:
   issue_comment:
-    - created
+    types: [created]
 jobs:
   echo-foo:
     name: Echo foo
